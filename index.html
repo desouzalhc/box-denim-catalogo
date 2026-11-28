@@ -31,6 +31,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--creme); border-bottom: 1px solid var(--creme-2); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+@media (max-width: 420px) { header img { height: 22px !important; } .sexo button { padding: 9px 11px !important; font-size: 11px !important; letter-spacing: .04em !important; } }
 header img { height: 30px; width: auto; display: block; }
 .sexo { display: flex; border: 1.5px solid var(--preto); border-radius: 999px; overflow: hidden; }
 .sexo button { font: 700 12px/1 var(--f); letter-spacing: .08em; text-transform: uppercase; padding: 10px 16px; border: 0; background: transparent; color: var(--preto); cursor: pointer; }
@@ -174,7 +175,7 @@ function desenha() {
   document.getElementById("cats").innerHTML = [`<button id="c-todas" data-c="" aria-pressed="${!st.cat}">Todas</button>`]
     .concat(cats.map(c => `<button id="c-${c.replace(/\W/g, "")}" data-c="${c}" aria-pressed="${st.cat === c}">${c}</button>`)).join("");
   const lista = doSexo.filter(i => (!st.cat || i.cat === st.cat) && (!st.n || temN(i, st.n)));
-  if (st.ord) lista.sort((a, b) => st.ord === "asc" ? a.p - b.p : b.p - a.p);
+  lista.sort((a, b) => st.ord ? (st.ord === "asc" ? a.p - b.p : b.p - a.p) : CATS.indexOf(a.cat) - CATS.indexOf(b.cat));
   const qual = st.n ? ` no número ${st.n}` : "";
   document.getElementById("contagem").textContent = `${lista.length} ${lista.length === 1 ? "modelo" : "modelos"}${qual}`;
   document.getElementById("grade").innerHTML = lista.length ? lista.map(card).join("") :
